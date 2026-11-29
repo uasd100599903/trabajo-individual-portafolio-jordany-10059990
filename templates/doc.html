@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<article class="doc">
+{{ contenido|safe }}
+{% if codigos %}<h2>Código</h2>
+{% for nombre, texto in codigos %}<h3>{{ nombre }}</h3><pre>{{ texto }}</pre>{% endfor %}{% endif %}
+</article>
+{% endblock %}

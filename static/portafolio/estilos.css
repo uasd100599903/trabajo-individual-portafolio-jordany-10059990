@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background-color: #f2f2f2; }
+header { background-color: #0b3d6b; color: white; text-align: center; padding: 18px; }
+header h1 { margin: 0; font-size: 26px; }
+header p { margin: 6px 0 0; }
+main { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+.filtros { margin-bottom: 15px; }
+.filtros button { padding: 7px 12px; margin: 0 6px 6px 0; background: white; color: #0b3d6b; border: 1px solid #0b3d6b; cursor: pointer; font-size: 14px; }
+.filtros button.activo { background: #0b3d6b; color: white; }
+#cantidad { font-size: 14px; color: #555; margin-bottom: 10px; }
+#lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.tarjeta { background: white; border: 1px solid #999; padding: 14px; display: flex; flex-direction: column; }
+.tarjeta h2 { margin: 6px 0; font-size: 18px; color: #0b3d6b; }
+.tarjeta p { margin: 0 0 10px; font-size: 14px; flex: 1; }
+.numero { font-weight: bold; color: #888; font-size: 13px; }
+.etiqueta { display: inline-block; background: #ffe58f; border: 1px solid #b38f00; padding: 1px 7px; font-size: 12px; margin-left: 6px; }
+.botones a { display: inline-block; padding: 6px 10px; margin: 0 6px 6px 0; background: #1a6bb5; color: white; text-decoration: none; font-size: 14px; border: 1px solid #0b3d6b; }
+.botones a.secundario { background: white; color: #0b3d6b; }
+.botones a:hover { background: #ffcc00; color: black; }
+.sin-enlace { font-size: 13px; color: #555; font-style: italic; }
+footer { background: #0b3d6b; color: white; text-align: center; padding: 14px; font-size: 14px; margin-top: 25px; }

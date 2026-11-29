@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validar cédula - Módulo 10</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f2f2f2; margin: 0; }
+  header { background: #0b3d6b; color: white; text-align: center; padding: 14px; }
+  main { max-width: 500px; margin: 25px auto; background: white; border: 1px solid #999; padding: 20px; }
+  input { width: 100%; padding: 8px; font-size: 18px; margin: 8px 0; }
+  button { padding: 8px 14px; background: #1a6bb5; color: white; border: 1px solid #0b3d6b; font-size: 16px; cursor: pointer; }
+  #resultado { font-size: 20px; font-weight: bold; margin-top: 15px; }
+  .ok { color: #006600; }
+  .mal { color: #b00000; }
+  footer { text-align: center; font-size: 14px; color: #555; }
+</style>
+</head>
+<body>
+<header><h1>Validar cédula dominicana</h1></header>
+
+<main>
+  <label for="cedula">Cédula (con o sin guiones):</label>
+  <input id="cedula" type="text" maxlength="13" placeholder="000-0000000-0">
+  <button id="validar">Validar</button>
+  <p id="resultado"></p>
+</main>
+
+<footer>Jordany Sosa - 100599903 - INF5170-1</footer>
+
+<script>
+// Algoritmo del módulo 10:
+// 1. Se toman los primeros 10 dígitos y se multiplican por 1, 2, 1, 2, ...
+// 2. Si un producto tiene dos cifras, se suman sus cifras.
+// 3. Se suman todos los resultados.
+// 4. El dígito verificador es (10 - suma % 10) % 10 y debe ser igual al dígito 11.
+function validarCedula(texto) {
+  const numeros = texto.replace(/[\s-]/g, '');
+  if (!/^\d{11}$/.test(numeros)) {
+    return { valida: false, mensaje: 'La cédula debe tener 11 dígitos.' };
+  }
+  let suma = 0;
+  for (let i = 0; i < 10; i++) {
+    const producto = Number(numeros[i]) * (i % 2 === 0 ? 1 : 2);
+    suma += Math.floor(producto / 10) + (producto % 10);
+  }
+  const digito = (10 - (suma % 10)) % 10;
+  if (digito === Number(numeros[10])) {
+    return { valida: true, mensaje: 'Cédula válida.' };
+  }
+  return { valida: false, mensaje: 'Cédula inválida: el dígito verificador debería ser ' + digito + '.' };
+}
+
+const campo = document.getElementById('cedula');
+const salida = document.getElementById('resultado');
+
+function mostrar() {
+  const r = validarCedula(campo.value.trim());
+  salida.textContent = r.mensaje;
+  salida.className = r.valida ? 'ok' : 'mal';
+}
+
+document.getElementById('validar').onclick = mostrar;
+campo.onkeydown = function (e) { if (e.key === 'Enter') mostrar(); };
+</script>
+</body>
+</html>

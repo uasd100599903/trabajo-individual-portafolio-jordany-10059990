@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<section>
+  <h2>Validar cédula (módulo 10)</h2>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Cédula (con o sin guiones): <input type="text" name="cedula" maxlength="13" value="{{ cedula }}" required></label>
+    <button type="submit">Validar</button>
+  </form>
+  {% if resultado %}
+  <p class="{{ 'valida' if resultado[0] else 'invalida' }}">{{ resultado[1] }}</p>
+  {% endif %}
+</section>
+{% endblock %}

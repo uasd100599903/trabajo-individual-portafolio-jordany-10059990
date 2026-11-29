@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<section>
+  <h2>{% if cliente %}Modificar cliente{% else %}Agregar cliente{% endif %}</h2>
+  <form method="post" action="{{ url_for('guardar_cliente') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="id" value="{{ cliente['id'] if cliente else '' }}">
+    <label>Nombre: <input type="text" name="nombre" maxlength="60" required value="{{ cliente['nombre'] if cliente else '' }}"></label>
+    <label>Correo: <input type="email" name="correo" required value="{{ cliente['correo'] if cliente else '' }}"></label>
+    <label>Teléfono: <input type="text" name="telefono" maxlength="20" value="{{ cliente['telefono'] if cliente else '' }}"></label>
+    <label>Tipo de cuenta:
+      <select name="tipo_cuenta">
+        {% for t in tipos %}<option value="{{ t }}" {% if cliente and cliente['tipo_cuenta'] == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Saldo (RD$): <input type="number" name="saldo" min="0" step="0.01" required value="{{ cliente['saldo'] if cliente else '0' }}"></label>
+    <button type="submit">{% if cliente %}Guardar cambios{% else %}Agregar{% endif %}</button>
+    {% if cliente %}<a href="{{ url_for('clientes') }}">Cancelar</a>{% endif %}
+  </form>
+</section>
+<section>
+  <h2>Lista de clientes</h2>
+  <form method="get"><input type="text" name="buscar" placeholder="Buscar por nombre o correo" value="{{ buscar }}"><button type="submit">Buscar</button></form>
+  {% if lista %}
+  <div class="tabla-caja"><table>
+    <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Cuenta</th><th>Saldo</th><th>Acciones</th></tr>
+    {% for c in lista %}
+    <tr>
+      <td>{{ c['id'] }}</td><td>{{ c['nombre'] }}</td><td>{{ c['correo'] }}</td><td>{{ c['telefono'] }}</td>
+      <td>{{ c['tipo_cuenta'] }}</td><td>{{ '%.2f' % c['saldo'] }}</td>
+      <td>
+        <a class="boton" href="{{ url_for('clientes', editar=c['id']) }}">Modificar</a>
+        <form method="post" action="{{ url_for('eliminar_cliente', id_cliente=c['id']) }}" onsubmit="return confirm('¿Eliminar este cliente?')">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button type="submit" class="rojo">Eliminar</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% else %}<p>No hay clientes para mostrar.</p>{% endif %}
+</section>
+{% endblock %}

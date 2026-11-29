@@ -1,0 +1,207 @@
+{
+  "menu": [
+    {
+      "id": "inicio",
+      "nombre": "Inicio",
+      "icono": "🏠",
+      "enlace": "/",
+      "hijos": [
+        {
+          "id": "panel",
+          "nombre": "Panel de control",
+          "enlace": "/"
+        },
+        {
+          "id": "a1",
+          "act": 1,
+          "nombre": "Opinión sobre el material de estudio",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/OPINION"
+        },
+        {
+          "id": "a2",
+          "act": 2,
+          "nombre": "Mi Página Web (Práctica 1)",
+          "tipo": "web",
+          "icono": "🌐",
+          "enlace": "https://github.com/uasd100599903/programpersonal/blob/main/WEB_PERSONAL.HTML"
+        },
+        {
+          "id": "a3",
+          "act": 3,
+          "nombre": "102 Etiquetas",
+          "tipo": "web",
+          "icono": "🏷️",
+          "enlace": "/ver/web/etiquetas.html"
+        },
+        {
+          "id": "a4",
+          "act": 4,
+          "nombre": "Web Banco",
+          "tipo": "web",
+          "icono": "🏦",
+          "enlace": "/ver/web/banco/index.html"
+        },
+        {
+          "id": "a5",
+          "act": 5,
+          "nombre": "Menú Dinámico",
+          "tipo": "web",
+          "icono": "📋",
+          "enlace": "/ver/web/menu_dinamico/index.html"
+        },
+        {
+          "id": "a6",
+          "act": 6,
+          "nombre": "Pruebas Automatizadas",
+          "tipo": "interno",
+          "icono": "🤖",
+          "enlace": "/doc/playwright"
+        },
+        {
+          "id": "a7",
+          "act": 7,
+          "nombre": "Pruebas BDD (Gherkin)",
+          "tipo": "interno",
+          "icono": "✅",
+          "enlace": "/doc/gherkin"
+        },
+        {
+          "id": "a8",
+          "act": 8,
+          "nombre": "Performance (k6)",
+          "tipo": "interno",
+          "icono": "⚡",
+          "enlace": "/doc/k6"
+        },
+        {
+          "id": "a9",
+          "act": 9,
+          "nombre": "Resumen Área 1 (XML)",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/XML"
+        },
+        {
+          "id": "a10",
+          "act": 10,
+          "nombre": "Resumen Tarea 2 (JSON)",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/JSON"
+        },
+        {
+          "id": "a11",
+          "act": 11,
+          "nombre": "Resumen Tarea 3 (AJAX)",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/AJAX"
+        },
+        {
+          "id": "a12",
+          "act": 12,
+          "nombre": "Formulario con BD",
+          "tipo": "app",
+          "icono": "📝",
+          "enlace": "/registro/1"
+        },
+        {
+          "id": "a13",
+          "act": 13,
+          "nombre": "MVC (Teoría)",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/MVC"
+        },
+        {
+          "id": "a14",
+          "act": 14,
+          "nombre": "Validador Cédula",
+          "tipo": "app",
+          "icono": "🪪",
+          "enlace": "/cedula"
+        },
+        {
+          "id": "a15",
+          "act": 15,
+          "nombre": "Spring Framework",
+          "tipo": "pdf",
+          "icono": "📄",
+          "enlace": "/ver/pdf/SPRING"
+        },
+        {
+          "id": "a16",
+          "act": 16,
+          "nombre": "Chatbot IA",
+          "tipo": "interno",
+          "icono": "🤖",
+          "enlace": "/doc/chatbot"
+        },
+        {
+          "id": "a17",
+          "act": 17,
+          "nombre": "Biografía y Horario (Práctica 2)",
+          "tipo": "web",
+          "icono": "👤",
+          "enlace": "https://github.com/uasd100599903/PROGRAM_BIOGRAFIA_ETC/blob/main/PAGINA_CON_BIOGRAFIA.HTML"
+        },
+        {
+          "id": "a18",
+          "act": 18,
+          "nombre": "Portafolio de tareas",
+          "tipo": "web",
+          "icono": "🗂️",
+          "enlace": "/ver/web/portafolio/index.html"
+        }
+      ]
+    },
+    {
+      "id": "bd",
+      "nombre": "Base de datos",
+      "icono": "🗄️",
+      "enlace": "#",
+      "hijos": [
+        {
+          "id": "clientes",
+          "nombre": "Clientes (insertar, consultar, modificar, borrar)",
+          "enlace": "/clientes"
+        },
+        {
+          "id": "registros",
+          "nombre": "Registros guardados del formulario",
+          "enlace": "/registros"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "nombre": "Proyectos en GitHub",
+      "icono": "🔗",
+      "enlace": "#",
+      "hijos": [
+        {
+          "id": "gh-etiquetas",
+          "nombre": "Etiquetas HTML",
+          "enlace": "https://github.com/uasd100599903/etiquetas-html-jordan"
+        },
+        {
+          "id": "gh-banco",
+          "nombre": "Banco Futuro",
+          "enlace": "https://github.com/uasd100599903/BANCO-TU-FUTURO"
+        },
+        {
+          "id": "gh-k6",
+          "nombre": "Pruebas de performance (k6)",
+          "enlace": "https://github.com/uasd100599903/pruebas-performance-100599903"
+        },
+        {
+          "id": "gh-cedula",
+          "nombre": "Validador de cédula",
+          "enlace": "https://github.com/uasd100599903/modulo-10-cedula"
+        }
+      ]
+    }
+  ]
+}

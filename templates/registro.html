@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<section>
+  <h2>Registro de cliente</h2>
+  <p class="pasos">Paso {{ paso }} de 4</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+  <form method="post" action="{{ url_for('registro', paso=paso) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+
+    {% if paso == 1 %}
+    <label>Nombre: <input type="text" name="nombre" maxlength="80" required value="{{ datos.get('nombre', '') }}"></label>
+    <label>Apellido: <input type="text" name="apellido" maxlength="80" required value="{{ datos.get('apellido', '') }}"></label>
+    <label>Fecha de nacimiento: <input type="date" name="fecha_nacimiento" required value="{{ datos.get('fecha_nacimiento', '') }}"></label>
+    <label>Correo: <input type="email" name="correo" maxlength="80" required value="{{ datos.get('correo', '') }}"></label>
+    {% elif paso == 2 %}
+    <label>Teléfono: <input type="text" name="telefono" maxlength="20" required value="{{ datos.get('telefono', '') }}"></label>
+    <label>Dirección: <input type="text" name="direccion" maxlength="80" required value="{{ datos.get('direccion', '') }}"></label>
+    <label>Ciudad: <input type="text" name="ciudad" maxlength="80" required value="{{ datos.get('ciudad', '') }}"></label>
+    {% elif paso == 3 %}
+    <label>Tipo de cuenta:
+      <select name="tipo_cuenta">
+        {% for t in tipos %}<option value="{{ t }}" {% if datos.get('tipo_cuenta') == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Monto inicial (RD$): <input type="number" name="monto_inicial" min="0" step="0.01" required value="{{ datos.get('monto_inicial', '') }}"></label>
+    {% else %}
+    <p>Revisa tus datos antes de guardar:</p>
+    <ul>
+      <li>Nombre: {{ datos['nombre'] }} {{ datos['apellido'] }}</li>
+      <li>Fecha de nacimiento: {{ datos['fecha_nacimiento'] }}</li>
+      <li>Correo: {{ datos['correo'] }}</li>
+      <li>Teléfono: {{ datos['telefono'] }}</li>
+      <li>Dirección: {{ datos['direccion'] }}, {{ datos['ciudad'] }}</li>
+      <li>Cuenta: {{ datos['tipo_cuenta'] }} con RD$ {{ datos['monto_inicial'] }}</li>
+    </ul>
+    {% endif %}
+
+    {% if paso > 1 %}<a class="boton" href="{{ url_for('registro', paso=paso - 1) }}">Atrás</a>{% endif %}
+    <button type="submit">{% if paso == 4 %}Confirmar y guardar{% else %}Siguiente{% endif %}</button>
+  </form>
+</section>
+{% endblock %}

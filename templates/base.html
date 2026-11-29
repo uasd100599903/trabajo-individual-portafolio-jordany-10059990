@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Programación III - Sistema Integrado</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="{{ 'con-menu' if session.usuario else '' }}">
+{% if session.usuario %}
+<aside>
+  <h1>Lab Programación III</h1>
+  <p class="autor">Jordany Sosa<br><small>100599903 · INF5170-1</small></p>
+  <nav><ul id="lista-menu"></ul></nav>
+  <form method="post" action="{{ url_for('salir') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button type="submit" class="salir">Cerrar sesión ({{ session.usuario }})</button>
+  </form>
+</aside>
+{% endif %}
+<main>
+  {% for m in get_flashed_messages() %}<p class="mensaje">{{ m }}</p>{% endfor %}
+  {% block contenido %}{% endblock %}
+</main>
+{% if session.usuario %}<script src="{{ url_for('static', filename='menu.js') }}"></script>{% endif %}
+</body>
+</html>

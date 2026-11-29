@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<h2>📊 Panel de Control</h2>
+<p class="sub">Bienvenido, {{ session.usuario }}. Selecciona una tarjeta o usa el menú lateral para navegar por las actividades.</p>
+<div id="tarjetas" class="tarjetas"></div>
+{% endblock %}

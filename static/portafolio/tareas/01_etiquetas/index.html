@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>102 Etiquetas HTML - Jordany Sosa</title>
+<style>
+body{margin:0;background:#ffffff;color:#000;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.4}
+header{padding:20px;text-align:center;background:#cce5ff;border-bottom:2px solid #0000cc}
+h1{margin:0 0 6px;font-size:28px;color:#0000cc}
+header p{margin:0;color:#000}
+.bar{padding:12px 20px;background:#f2f2f2;border-bottom:1px solid #999;text-align:center}
+input{width:90%;max-width:500px;padding:6px;font-size:16px;border:1px solid #000}
+#n{margin-top:6px;font-size:14px}
+main{padding:20px;max-width:1000px;margin:auto}
+article{background:#ffffe0;border:1px solid #000;margin-bottom:12px;padding:10px;overflow:hidden}
+.num{display:inline-block;background:#0000cc;color:#fff;padding:2px 8px;margin-right:8px;font-weight:bold}
+.tag{display:inline;font-family:"Courier New",monospace;font-size:20px;font-weight:bold;color:#cc0000}
+article p{margin:8px 0 0}
+pre{margin:8px 0 0;padding:6px;background:#fff;border:1px dashed #000;font-family:"Courier New",monospace;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.lbl{color:#006600;font-style:italic}
+footer{text-align:center;padding:16px;font-size:14px;background:#f2f2f2;border-top:1px solid #999}
+</style>
+</head>
+<body>
+<header>
+<h1>102 Etiquetas HTML</h1>
+<p>Jordany Sosa · Matrícula 100599903 · Lab Lenguaje de Program III · INF5170-1</p>
+</header>
+<div class="bar"><input id="q" type="search" placeholder="Buscar etiqueta o palabra (ej: tabla, form, img)" aria-label="Buscar etiqueta"><div id="n"></div></div>
+<main id="list"></main>
+<footer>Tarea: crear una página web que muestre 102 etiquetas HTML.</footer>
+<script>
+// [etiqueta, descripción, ejemplo, elemento adicional]
+const T=[
+["<!DOCTYPE>","Declara el tipo de documento; le indica al navegador que usa HTML5.","<!DOCTYPE html>","No es una etiqueta HTML como tal y va siempre en la primera línea."],
+["<html>","Elemento raíz que contiene todo el documento.","<html lang='es'>...</html>","El atributo lang ayuda a buscadores y lectores de pantalla."],
+["<head>","Contiene metadatos del documento que no se muestran en la página.","<head><title>Mi página</title></head>","Aquí van title, meta, link, style y script."],
+["<title>","Define el título que aparece en la pestaña del navegador.","<title>Mi sitio</title>","Importante para el SEO."],
+["<meta>","Define metadatos como codificación, descripción o viewport.","<meta charset='UTF-8'>","Etiqueta vacía, sin cierre."],
+["<link>","Vincula recursos externos, normalmente hojas de estilo.","<link rel='stylesheet' href='estilo.css'>","También sirve para el favicon."],
+["<style>","Contiene CSS dentro del propio documento.","<style>p{color:red}</style>","Preferible usar archivos CSS externos en proyectos grandes."],
+["<script>","Inserta o enlaza código JavaScript.","<script src='app.js'><\/script>","Atributos defer y async mejoran la carga."],
+["<noscript>","Muestra contenido alternativo si JavaScript está desactivado.","<noscript>Activa JavaScript</noscript>","Útil para avisar al usuario."],
+["<base>","Define la URL base para todos los enlaces relativos.","<base href='https://example.com/'>","Solo puede haber una por documento."],
+["<body>","Contiene todo el contenido visible de la página.","<body><p>Hola</p></body>","Solo puede haber un body."],
+["<header>","Encabezado de la página o de una sección.","<header><h1>Mi sitio</h1></header>","Suele incluir logo y navegación."],
+["<nav>","Agrupa enlaces de navegación principales.","<nav><a href='/'>Inicio</a></nav>","Mejora la accesibilidad."],
+["<main>","Contenido principal y único del documento.","<main>...</main>","Solo uno visible por página."],
+["<section>","Sección temática de un documento.","<section><h2>Servicios</h2></section>","Debería llevar un encabezado."],
+["<article>","Contenido independiente que se puede reutilizar, como una noticia.","<article><h2>Noticia</h2></article>","Ideal para blogs y publicaciones."],
+["<aside>","Contenido relacionado de forma secundaria, como una barra lateral.","<aside>Publicidad</aside>","Se suele ubicar a un costado."],
+["<footer>","Pie de página o de sección.","<footer>© 2026</footer>","Incluye autor, derechos y contacto."],
+["<h1>","Encabezado de nivel 1, el más importante.","<h1>Título principal</h1>","Se recomienda uno por página."],
+["<h2>","Encabezado de nivel 2, subtítulo de sección.","<h2>Subtítulo</h2>","Va debajo del h1 en la jerarquía."],
+["<h3>","Encabezado de nivel 3.","<h3>Apartado</h3>","Subdivide un h2."],
+["<h4>","Encabezado de nivel 4.","<h4>Sub-apartado</h4>","No saltar niveles de encabezado."],
+["<h5>","Encabezado de nivel 5.","<h5>Detalle</h5>","Poco usado."],
+["<h6>","Encabezado de nivel 6, el menos importante.","<h6>Nota menor</h6>","El nivel más bajo."],
+["<p>","Define un párrafo de texto.","<p>Este es un párrafo.</p>","Puede contener elementos en línea."],
+["<br>","Inserta un salto de línea.","Línea 1<br>Línea 2","Etiqueta vacía, sin cierre."],
+["<hr>","Línea horizontal que separa contenido temáticamente.","<hr>","Etiqueta vacía."],
+["<div>","Contenedor genérico de bloque.","<div>Contenido</div>","Se usa para agrupar y aplicar estilos."],
+["<span>","Contenedor genérico en línea.","<p>Hola <span style='color:red'>mundo</span></p>","No rompe la línea."],
+["<a>","Crea un hipervínculo a otra página o recurso.","<a href='https://example.com'>Visitar</a>","target='_blank' abre en una pestaña nueva."],
+["<img>","Inserta una imagen.","<img src='foto.jpg' alt='Descripción'>","El atributo alt es vital para accesibilidad."],
+["<ul>","Lista no ordenada con viñetas.","<ul><li>Uno</li><li>Dos</li></ul>","Sus hijos directos son li."],
+["<ol>","Lista ordenada numerada.","<ol><li>Primero</li><li>Segundo</li></ol>","Atributo type y start cambian la numeración."],
+["<li>","Elemento de una lista.","<li>Elemento</li>","Va dentro de ul u ol."],
+["<dl>","Lista de descripciones o definiciones.","<dl><dt>HTML</dt><dd>Lenguaje de marcado</dd></dl>","Agrupa dt y dd."],
+["<dt>","Término dentro de una lista de descripción.","<dt>CSS</dt>","Va dentro de dl."],
+["<dd>","Descripción del término dt.","<dd>Hojas de estilo</dd>","Va después de dt."],
+["<table>","Crea una tabla de datos.","<table><tr><td>Dato</td></tr></table>","No usar para maquetar la página."],
+["<caption>","Título de la tabla.","<caption>Ventas</caption>","Primer hijo de table."],
+["<thead>","Agrupa el encabezado de la tabla.","<thead><tr><th>Nombre</th></tr></thead>","Se complementa con tbody y tfoot."],
+["<tbody>","Agrupa el cuerpo de la tabla.","<tbody><tr><td>Ana</td></tr></tbody>","Contiene las filas de datos."],
+["<tfoot>","Agrupa el pie de la tabla.","<tfoot><tr><td>Total</td></tr></tfoot>","Suele tener totales."],
+["<tr>","Fila de una tabla.","<tr><td>A</td><td>B</td></tr>","Contiene th o td."],
+["<th>","Celda de encabezado.","<th>Nombre</th>","Va en negrita y centrado por defecto."],
+["<td>","Celda de datos.","<td>Dato</td>","Admite colspan y rowspan."],
+["<colgroup>","Agrupa columnas para darles formato común.","<colgroup><col span='2'></colgroup>","Va antes de thead."],
+["<col>","Define propiedades de una columna.","<col style='background:#eee'>","Etiqueta vacía."],
+["<form>","Formulario para enviar datos al servidor.","<form action='/enviar' method='post'>...</form>","method puede ser get o post."],
+["<label>","Etiqueta de texto asociada a un campo.","<label for='n'>Nombre</label><input id='n'>","Mejora accesibilidad y clics."],
+["<input>","Campo de entrada de datos.","<input type='text' name='nombre'>","Hay tipos: email, password, checkbox, date, etc."],
+["<textarea>","Campo de texto de varias líneas.","<textarea rows='4' cols='30'></textarea>","Atributos rows y cols."],
+["<button>","Botón interactivo.","<button type='submit'>Enviar</button>","Puede contener texto o imágenes."],
+["<select>","Lista desplegable.","<select><option>A</option></select>","Admite múltiple selección con multiple."],
+["<option>","Opción de un select o datalist.","<option value='1'>Uno</option>","value es lo que se envía."],
+["<optgroup>","Agrupa opciones dentro de un select.","<optgroup label='Frutas'><option>Pera</option></optgroup>","Usa el atributo label."],
+["<fieldset>","Agrupa campos relacionados de un formulario.","<fieldset><legend>Datos</legend></fieldset>","Dibuja un recuadro."],
+["<legend>","Título de un fieldset.","<legend>Datos personales</legend>","Primer hijo de fieldset."],
+["<datalist>","Lista de sugerencias para un input.","<input list='p'><datalist id='p'><option value='RD'></datalist>","Se vincula con el atributo list."],
+["<output>","Muestra el resultado de un cálculo.","<output name='r'>0</output>","Útil con JavaScript."],
+["<progress>","Barra de progreso de una tarea.","<progress value='40' max='100'></progress>","Sin value muestra estado indeterminado."],
+["<meter>","Medida dentro de un rango conocido.","<meter value='0.7'>70%</meter>","Distinto de progress."],
+["<strong>","Texto con gran importancia, normalmente en negrita.","<strong>Atención</strong>","Tiene valor semántico."],
+["<em>","Texto con énfasis, normalmente en cursiva.","<em>importante</em>","Tiene valor semántico."],
+["<b>","Texto en negrita sin importancia añadida.","<b>Palabra clave</b>","Solo estilo visual."],
+["<i>","Texto en cursiva, como términos técnicos o ideas.","<i>software</i>","Solo estilo visual."],
+["<u>","Texto subrayado.","<u>Subrayado</u>","Evitar para no confundir con enlaces."],
+["<mark>","Resalta texto como con un marcador.","<mark>resaltado</mark>","Fondo amarillo por defecto."],
+["<small>","Texto de menor tamaño, como notas legales.","<small>Términos y condiciones</small>","Usado en letra pequeña."],
+["<del>","Texto eliminado, mostrado tachado.","<del>Viejo precio</del>","Combina con ins."],
+["<ins>","Texto insertado, mostrado subrayado.","<ins>Nuevo precio</ins>","Combina con del."],
+["<sub>","Texto subíndice.","H<sub>2</sub>O","Fórmulas químicas."],
+["<sup>","Texto superíndice.","x<sup>2</sup>","Potencias y notas."],
+["<code>","Fragmento de código de computadora.","<code>let x = 5;</code>","Fuente monoespaciada."],
+["<pre>","Texto preformateado que respeta espacios y saltos.","<pre>línea 1\n   línea 2</pre>","Ideal con code."],
+["<kbd>","Entrada de teclado del usuario.","Presiona <kbd>Ctrl</kbd>+<kbd>C</kbd>","Fuente monoespaciada."],
+["<samp>","Salida de ejemplo de un programa.","<samp>Error 404</samp>","Texto de resultado."],
+["<var>","Variable matemática o de programación.","<var>x</var> = 10","Se muestra en cursiva."],
+["<blockquote>","Cita larga en bloque de otra fuente.","<blockquote cite='url'>Cita larga</blockquote>","Se muestra con sangría."],
+["<q>","Cita corta en línea.","<q>Hola mundo</q>","El navegador agrega comillas."],
+["<cite>","Título de una obra citada.","<cite>Don Quijote</cite>","Se muestra en cursiva."],
+["<abbr>","Abreviatura o sigla con su significado.","<abbr title='HyperText Markup Language'>HTML</abbr>","title muestra el significado al pasar el mouse."],
+["<address>","Información de contacto del autor.","<address>correo@ejemplo.com</address>","Se muestra en cursiva."],
+["<time>","Fecha u hora legible por máquinas.","<time datetime='2026-11-29'>29 nov</time>","datetime usa formato ISO."],
+["<figure>","Contenido autónomo como imagen o diagrama.","<figure><img src='a.jpg' alt='A'></figure>","Se usa con figcaption."],
+["<figcaption>","Leyenda de una figure.","<figcaption>Imagen 1</figcaption>","Va dentro de figure."],
+["<audio>","Incrusta un reproductor de audio.","<audio src='a.mp3' controls></audio>","controls muestra los botones."],
+["<video>","Incrusta un reproductor de video.","<video src='v.mp4' controls width='320'></video>","Admite poster y autoplay."],
+["<source>","Define varios formatos para audio, video o picture.","<source src='v.webm' type='video/webm'>","Etiqueta vacía."],
+["<track>","Subtítulos para audio o video.","<track src='sub.vtt' kind='subtitles' srclang='es'>","Etiqueta vacía."],
+["<iframe>","Incrusta otra página dentro de la actual.","<iframe src='https://example.com' width='400' height='300'></iframe>","Cuidado con seguridad: usar sandbox."],
+["<canvas>","Área para dibujar gráficos con JavaScript.","<canvas id='c' width='200' height='100'></canvas>","Se manipula con getContext('2d')."],
+["<svg>","Contenedor de gráficos vectoriales.","<svg width='50' height='50'><circle cx='25' cy='25' r='20'/></svg>","Escala sin perder calidad."],
+["<picture>","Contenedor para imágenes adaptables.","<picture><source srcset='g.jpg' media='(min-width:800px)'><img src='p.jpg' alt='x'></picture>","Permite imágenes según pantalla."],
+["<details>","Contenido que se puede expandir o contraer.","<details><summary>Ver más</summary>Texto</details>","Funciona sin JavaScript."],
+["<summary>","Título visible de un details.","<summary>Ver más</summary>","Primer hijo de details."],
+["<dialog>","Cuadro de diálogo o ventana modal.","<dialog open>Hola</dialog>","showModal() lo abre como modal."],
+["<template>","Contenido HTML que no se muestra hasta que JavaScript lo use.","<template><p>Oculto</p></template>","Útil para clonar elementos."],
+["<map>","Define un mapa de imagen con zonas clicables.","<map name='m'><area ...></map>","Se vincula con usemap en img."],
+["<area>","Zona clicable dentro de un map.","<area shape='rect' coords='0,0,50,50' href='a.html'>","Etiqueta vacía."],
+["<dfn>","Marca el término que se está definiendo.","<dfn>HTML</dfn> es un lenguaje","Se muestra en cursiva."],
+["<bdo>","Cambia la dirección del texto.","<bdo dir='rtl'>Hola</bdo>","Útil para árabe y hebreo."],
+["<wbr>","Sugiere un punto donde se puede cortar una palabra larga.","super<wbr>califragilistico","Etiqueta vacía."]
+];
+const list=document.getElementById('list'),q=document.getElementById('q'),n=document.getElementById('n');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function render(f){
+  const k=f.toLowerCase();
+  const r=T.map((t,i)=>[i+1,...t]).filter(t=>!k||t.slice(1).join(' ').toLowerCase().includes(k));
+  list.innerHTML=r.map(t=>`<article><div class="num">${t[0]}</div><div class="tag">${esc(t[1])}</div><p>${esc(t[2])}</p><pre>${esc(t[3])}</pre><p class="lbl">${esc(t[4])}</p></article>`).join('');
+  n.textContent=r.length+' de '+T.length+' etiquetas';
+}
+q.addEventListener('input',()=>render(q.value));
+render('');
+</script>
+</body>
+</html>

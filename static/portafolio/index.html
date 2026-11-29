@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis tareas - Lab Lenguaje de Programación III</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<header>
+  <h1>Mis tareas y prácticas</h1>
+  <p>Jordany Sosa - 100599903 - INF5170-1 - Lab Lenguaje de Programación III</p>
+</header>
+
+<main>
+  <div class="filtros" id="filtros"></div>
+  <p id="cantidad"></p>
+  <div id="lista"></div>
+</main>
+
+<footer>Portafolio de tareas - 2026</footer>
+
+<script>
+const USUARIO_GITHUB = 'uasd100599903';
+
+const tareas = [
+  { titulo: 'Práctica 1: Página web personal', tipo: 'Páginas web',
+    desc: 'Mi página web personal hecha en HTML.', repo: 'programpersonal' },
+  { titulo: 'Práctica 2: Biografía y horario de clases', tipo: 'Páginas web',
+    desc: 'Página con mi biografía, foto y horario de clases en una tabla.', repo: 'PROGRAM_BIOGRAFIA_ETC' },
+  { titulo: '102 etiquetas HTML', tipo: 'Páginas web',
+    desc: 'Página que muestra 102 etiquetas HTML con su descripción, ejemplo y un dato adicional.',
+    abrir: 'tareas/01_etiquetas/index.html', repo: 'etiquetas-html-jordan' },
+  { titulo: 'Banco Futuro (menús con CSS)', tipo: 'Páginas web',
+    desc: 'Página de un banco con menú y submenús hechos con CSS y texto en cada opción.',
+    abrir: 'tareas/02_banco/index.html', repo: 'BANCO-TU-FUTURO' },
+  { titulo: 'Menú dinámico con JSON', tipo: 'Páginas web',
+    desc: 'Menú que se carga desde un archivo JSON. Se pueden agregar y eliminar opciones.',
+    abrir: 'tareas/03_menu_dinamico/index.html', repo: 'menu-dinamico-jordan',
+    nota: 'Necesita abrirse desde GitHub Pages o un servidor.' },
+  { titulo: 'Validar cédula (módulo 10)', tipo: 'Páginas web',
+    desc: 'Valida una cédula dominicana con el algoritmo del módulo 10.',
+    sitio: 'https://uasd100599903.github.io/modulo-10-cedula/10_cedula_modulo1', repo: 'modulo-10-cedula' },
+  { titulo: 'Formulario con base de datos', tipo: 'Bases de datos',
+    desc: 'Insertar, consultar, modificar y borrar clientes con Python, Flask y SQLite.',
+    repo: 'formulario-bd-jordan', nota: 'Se ejecuta con: python app.py' },
+  { titulo: 'Trabajo individual: sistema integrado', tipo: 'Bases de datos',
+    desc: 'Sistema con login que reúne los ejercicios en un menú dinámico y guarda un formulario de varias páginas en la base de datos.',
+    repo: 'trabajo-individual-jordan', sitio: '' },
+  { titulo: 'Práctica 5.1: Playwright', tipo: 'Pruebas',
+    desc: 'Pruebas automatizadas de interfaz y de API con Playwright.',
+    repo: 'pruebas-playwright-jordan', nota: 'Se ejecuta con: npm test' },
+  { titulo: 'Práctica 5.2: BDD con Gherkin', tipo: 'Pruebas',
+    desc: 'Siete escenarios Given-When-Then del menú dinámico, con casos exitosos y de error.',
+    repo: 'bdd-gherkin-jordan' },
+  { titulo: 'Práctica 5.3: Performance con k6', tipo: 'Pruebas',
+    desc: 'Prueba de carga a una API pública, midiendo tiempos de respuesta y errores.',
+    repo: 'pruebas-performance-100599903', nota: 'Se ejecuta con: k6 run prueba_carga.js' },
+  { titulo: 'Proyecto final: Chatbot del Estatuto de la UASD', tipo: 'Proyectos',
+    desc: 'Chatbot web con inteligencia artificial que responde preguntas sobre el Estatuto Orgánico.',
+    repo: 'PROYECTOFINALChatbot-Web', sitio: 'https://proyectofinalchatbot-web.onrender.com/' },
+  { titulo: 'Resumen de XML', tipo: 'Investigaciones', desc: 'Qué es XML, para qué sirve y un ejemplo.', nota: 'Documento entregado en Word.' },
+  { titulo: 'Resumen de JSON', tipo: 'Investigaciones', desc: 'Qué es JSON, diferencias con XML y un ejemplo.', nota: 'Documento entregado en Word.' },
+  { titulo: 'Resumen de AJAX', tipo: 'Investigaciones', desc: 'Cómo funciona AJAX y un ejemplo con fetch.', nota: 'Documento entregado en Word.' },
+  { titulo: 'MVC en el desarrollo web moderno', tipo: 'Investigaciones', desc: 'Origen, componentes y uso de MVC en frameworks actuales.', nota: 'Documento entregado en Word.' },
+  { titulo: 'Spring Framework', tipo: 'Investigaciones', desc: 'Funcionalidades y módulos de Spring.', nota: 'Documento entregado en Word.' }
+];
+
+const tipos = ['Todas', 'Páginas web', 'Bases de datos', 'Pruebas', 'Proyectos', 'Investigaciones'];
+let tipoActual = 'Todas';
+
+function crearBoton(texto, clase, enlace) {
+  const a = document.createElement('a');
+  a.textContent = texto;
+  a.href = enlace;
+  a.className = clase;
+  if (enlace.startsWith('http')) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+  return a;
+}
+
+function crearTarjeta(tarea, numero) {
+  const caja = document.createElement('div');
+  caja.className = 'tarjeta';
+
+  const encabezado = document.createElement('div');
+  const n = document.createElement('span');
+  n.className = 'numero';
+  n.textContent = '#' + numero;
+  const et = document.createElement('span');
+  et.className = 'etiqueta';
+  et.textContent = tarea.tipo;
+  encabezado.appendChild(n);
+  encabezado.appendChild(et);
+
+  const titulo = document.createElement('h2');
+  titulo.textContent = tarea.titulo;
+  const desc = document.createElement('p');
+  desc.textContent = tarea.desc;
+
+  const botones = document.createElement('div');
+  botones.className = 'botones';
+  if (tarea.abrir) botones.appendChild(crearBoton('Abrir', '', tarea.abrir));
+  if (tarea.sitio) botones.appendChild(crearBoton('Ver sitio', '', tarea.sitio));
+  if (tarea.repo) {
+    botones.appendChild(crearBoton('Código en GitHub', 'secundario',
+      'https://github.com/' + USUARIO_GITHUB + '/' + tarea.repo));
+  }
+
+  caja.appendChild(encabezado);
+  caja.appendChild(titulo);
+  caja.appendChild(desc);
+  caja.appendChild(botones);
+  if (tarea.nota) {
+    const nota = document.createElement('div');
+    nota.className = 'sin-enlace';
+    nota.textContent = tarea.nota;
+    caja.appendChild(nota);
+  }
+  return caja;
+}
+
+function mostrar() {
+  const lista = document.getElementById('lista');
+  lista.innerHTML = '';
+  let cuantas = 0;
+  tareas.forEach(function (tarea, i) {
+    if (tipoActual === 'Todas' || tarea.tipo === tipoActual) {
+      lista.appendChild(crearTarjeta(tarea, i + 1));
+      cuantas++;
+    }
+  });
+  document.getElementById('cantidad').textContent = 'Mostrando ' + cuantas + ' de ' + tareas.length + ' tareas';
+  document.querySelectorAll('#filtros button').forEach(function (b) {
+    b.className = b.textContent === tipoActual ? 'activo' : '';
+  });
+}
+
+tipos.forEach(function (t) {
+  const b = document.createElement('button');
+  b.textContent = t;
+  b.onclick = function () { tipoActual = t; mostrar(); };
+  document.getElementById('filtros').appendChild(b);
+});
+
+mostrar();
+</script>
+</body>
+</html>
